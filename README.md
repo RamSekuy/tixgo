@@ -1,22 +1,71 @@
-# Next.js template
+# Tixgo
 
-This is a Next.js template with shadcn/ui.
+A Next.js 16 application for event ticketing built with TypeScript, Prisma, Tailwind CSS, and shadcn/ui.
 
-## Adding components
+## Project setup
 
-To add components to your app, run the following command:
+1. Install dependencies:
 
 ```bash
-npx shadcn@latest add button
+npm install
 ```
 
-This will place the ui components in the `components` directory.
+2. Copy the environment variables template and fill in your values:
 
-## Using components
-
-To use the components in your app, import them as follows:
-
-```tsx
-import { Button } from "@/components/ui/button";
+```bash
+cp env .env
 ```
-# eticket-uas2
+
+3. Update your `.env` file with the following required variables:
+
+- `DATABASE_URL`
+- `SHADOW_DATABASE_URL`
+- `JWT_SECRET`
+- `MERCHANT_ID`
+- `MIDTRANS_SERVER_KEY`
+- `MIDTRANS_CLIENT_KEY`
+
+4. Generate Prisma client (if needed):
+
+```bash
+npx prisma generate
+```
+
+## Development
+
+Run the development server:
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000 in your browser.
+
+## Build and production
+
+Build the app for production:
+
+```bash
+npm run build
+```
+
+Start the production server:
+
+```bash
+npm run start
+```
+
+## Useful scripts
+
+- `npm run dev` - start development server
+- `npm run build` - create production build
+- `npm run start` - run production server
+- `npm run lint` - run ESLint
+- `npm run format` - format files with Prettier
+- `npm run typecheck` - run TypeScript type checking
+
+## Notes
+
+- The project uses Next.js 16, React 19, Prisma, and Tailwind CSS.
+- If you change Prisma schema, re-run `npx prisma generate` and apply migrations as needed.
+- The app expects Midtrans payment gateway credentials for checkout functionality.
